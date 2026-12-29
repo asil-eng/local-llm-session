@@ -12,6 +12,7 @@ This is called RAG (retrieval-augmented generation). It is an open-book exam.
 
 Run:   python step7_ask_my_notes.py              (uses the notes/ folder)
        python step7_ask_my_notes.py my_folder    (your own .txt and .md files)
+       python step7_ask_my_notes.py my_note.txt  (only one file)
 """
 import pathlib
 import sys
@@ -24,7 +25,9 @@ BEST = 3        # how many pieces to give the model
 def load(folder):
     """Split every .txt / .md file into paragraphs: [(filename, paragraph), ...]"""
     pieces = []
-    for path in sorted(pathlib.Path(folder).rglob("*")):
+    place = pathlib.Path(folder)
+    files = [place] if place.is_file() else sorted(place.rglob("*"))      # one file, or a whole folder
+    for path in files:
         if path.suffix.lower() in (".txt", ".md"):
             for paragraph in path.read_text(encoding="utf-8", errors="replace").split("\n\n"):
                 if len(paragraph.strip()) > 20:

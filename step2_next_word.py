@@ -47,10 +47,13 @@ def pick(pieces):
 
 
 def main():
-    print("Pick a sentence to continue, or type your own:")
+    print("Pick a sentence to continue:")
     for number, starter in enumerate(STARTERS, 1):
         print(f"  {number}. {starter} ...")
+    print("  5. Write my own sentence")
     choice = read("> ")
+    if choice == "5":
+        choice = read("Type the start of a sentence, and stop in the middle: ")
     text = STARTERS[int(choice) - 1] if choice in ("1", "2", "3", "4") else choice or STARTERS[0]
 
     score = 0
