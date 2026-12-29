@@ -31,7 +31,14 @@ cd ~/Desktop/local-llm-session-main
 
 ## C. Install Ollama
 
-Ollama is the free program that runs the AI on your laptop.
+Ollama is the free program that runs the AI on your laptop. **First, check if you already have it:**
+
+```bash
+ollama --version
+```
+
+- You see a version number, **0.40 or higher**: you have it. **Skip to part D.**
+- You see an error or a lower number: paste this to install it.
 
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
@@ -40,6 +47,15 @@ curl -fsSL https://ollama.com/install.sh | sh
 If it asks for a password, type your Mac password and press Enter. You won't see the letters while you type.
 
 ## D. Install the Python helper
+
+It's called `uv`, and it gives everyone the same Python. **First, check if you already have it:**
+
+```bash
+uv --version
+```
+
+- You see a version number: you have it. **Skip to part E.**
+- You see an error: paste this to install it.
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -66,7 +82,7 @@ pip install --only-binary :all: opencv-python pymupdf
 
 ## F. Download the AI models
 
-This is about 5 GB, so it takes a while.
+This is about 5 GB, so it takes a while. Paste all four lines, one at a time. If you already have a model, its line finishes in a few seconds.
 
 ```bash
 ollama pull qwen3.5:2b
@@ -290,7 +306,7 @@ Look for your message here. Not in the list? Show it to the host.
 
 | What you see | What to do |
 |---|---|
-| `Can't reach Ollama` or `could not connect` | Type `ollama list`, then try again. |
+| `Can't reach Ollama` or `could not connect` | Type `ollama list`, then try again. Still there? Open a second window, type `ollama serve`, and leave that window open. |
 | `This model isn't on your laptop yet` | Do part F again. |
 | `requires a newer version of Ollama` | Do part C again. |
 | A download stops halfway | Type the same line again. |
