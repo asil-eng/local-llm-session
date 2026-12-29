@@ -332,7 +332,7 @@ Everyone picks one and tells their neighbour.
 
 | Problem | Fix |
 |---|---|
-| `Can't reach Ollama` | Open the Ollama app, or run `ollama serve` in another terminal. |
+| `Can't reach Ollama` | Type `ollama list`. It starts Ollama. (Host with Homebrew: run `ollama serve` in another terminal.) |
 | Anything during installation | Look in "If you see an error" in the [Mac](SETUP_MAC.md#if-you-see-an-error) or [Windows](SETUP_WINDOWS.md#if-you-see-an-error) guide. |
 | `This model isn't on your laptop yet` | Run the `ollama pull` line it shows. On slow Wi-Fi, pair up instead. |
 | Very slow answers | Plug in the charger and close other apps. Still slow? Pair up with a neighbour. |
@@ -361,6 +361,7 @@ Everyone picks one and tells their neighbour.
 - [ ] Check the price tables in topic 3. They were correct on 28 December 2026 and change often:
       [Claude](https://platform.claude.com/docs/en/about-claude/models/overview) ·
       [OpenAI](https://developers.openai.com/api/docs/models)
+- [ ] On your own Mac, start `ollama serve` in a spare terminal window before people arrive.
 - [ ] Make the terminal font bigger for the projector.
 - [ ] Bring the charger and stop the laptop sleeping. If it sleeps, the model freezes mid-answer. On Mac, run
       `caffeinate -di` in a spare terminal window and keep the lid open.

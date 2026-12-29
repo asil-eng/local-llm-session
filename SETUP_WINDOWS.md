@@ -20,37 +20,40 @@ You need about 15 GB of free space and good Wi-Fi. Start early, because most of 
 1. Right-click the ZIP file from your host and choose **Extract All**, then **Extract**.
 2. Open the new folder. Keep opening until you see a file called `llm.py`.
 
-## B. Install Python
-
-1. Go to **https://www.python.org/downloads/** and click **Download Python install manager**.
-2. Open the downloaded file and click **Install**.
-
-## C. Install Ollama
-
-Ollama is the free program that runs the AI on your laptop.
-
-1. Go to **https://ollama.com/download** and download it for Windows.
-2. Open the downloaded file and click **Install**.
-3. Open **Ollama** from the Start menu.
-
-## D. Open the Command Prompt
+## B. Open the Command Prompt
 
 1. Open the session folder, the one where you can see `llm.py`.
 2. Click the **address bar** at the top of the window, type `cmd` and press Enter.
 
 A black window opens. This is where you type the commands.
 
-**How to use it:** copy one line at a time from this guide, paste it, and press Enter. Wait until it finishes before the next line.
+**From here, everything is copy and paste.** Copy one line, paste it, press Enter, and wait until it finishes before the next one.
 
-## E. Get everything ready
+## C. Install Ollama
+
+Ollama is the free program that runs the AI on your laptop.
 
 ```bat
-py -m venv venv
+powershell -ExecutionPolicy ByPass -c "irm https://ollama.com/install.ps1 | iex"
 ```
 
-The first time, this also downloads Python. If it asks a question, type `y` and press Enter.
+If Windows asks for permission, click **Yes**.
 
+## D. Install the Python helper
 
+```bat
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+## E. Close the window and open a new one
+
+This is important, because the new programs only work in a new window. Close the Command Prompt, then do part B again.
+
+Now paste these, one at a time:
+
+```bat
+uv venv --seed --managed-python --python 3.14 venv
+```
 ```bat
 venv\Scripts\activate
 ```
@@ -93,12 +96,18 @@ Hold **Ctrl** and press **C** to stop. **You're ready for the session!**
 
 ## Start here
 
-1. Plug in your charger and open the **Ollama** app.
-2. Open the Command Prompt in the session folder, as in part D.
-3. Type this and check that you see `(venv)`:
+1. Plug in your charger.
+2. Open the Command Prompt in the session folder, as in part B.
+3. Paste this. You should see `(venv)` at the start of the line:
 
 ```bat
 venv\Scripts\activate
+```
+
+4. Paste this. It starts Ollama and shows your 4 models:
+
+```bat
+ollama list
 ```
 
 Keep this window open for the whole session. If you close it, do "Start here" again.
@@ -281,18 +290,19 @@ Look for your message here. Not in the list? Show it to the host.
 
 | What you see | What to do |
 |---|---|
-| `Can't reach Ollama` or `could not connect` | Open the Ollama app and try again. |
+| `Can't reach Ollama` or `could not connect` | Type `ollama list`, then try again. |
 | `This model isn't on your laptop yet` | Do part F again. |
-| `requires a newer version of Ollama` | Install Ollama again (part C). |
+| `requires a newer version of Ollama` | Do part C again. |
 | A download stops halfway | Type the same line again. |
 | `No space left` or not enough space | Delete some big files, then type the same line again. |
 | `No module named 'cv2'` or `'pymupdf'` | Do "Start here" again, then the `pip` line in part E. |
-| `No module named 'venv'` or `pip` fails | Install Python again (part B), then do part E again. |
+| `Could not resolve host` or `could not be resolved` | You're offline. Check your Wi-Fi and paste the line again. |
+| `A virtual environment already exists` | You did this before. Type `y` and press Enter. |
 | `can't open file ... No such file or directory` | You're in the wrong folder. Do "Start here" again. |
 | `SyntaxError` after you changed a file | A quote mark is missing. The line should look like `SECRET = "MANGO"`. |
 | `The webcam opened but gave no picture` | Close Zoom, Teams and anything else using the camera. |
 | `'ollama' is not recognized` | Close the black window and open a new one. If that doesn't help, restart the laptop. |
-| `'py' is not recognized` | Install Python again (part B), then open a new black window. |
+| `'uv' is not recognized` | Close the black window and open a new one. Still there? Do part D again. |
 | `'python' is not recognized`, or the Microsoft Store opens | Do "Start here" again. You need to see `(venv)`. |
 | `The system cannot find the path specified` | The black window is in the wrong folder. Open it from the folder where you can see `llm.py`. |
 | `Could not open the webcam` | Open Settings → Privacy & security → Camera, and allow **desktop apps** to use it. |

@@ -18,20 +18,7 @@ You need about 15 GB of free space and good Wi-Fi. Start early, because most of 
 1. Double-click the ZIP file from your host. A folder called `local-llm-session-main` appears.
 2. Drag that folder onto your **Desktop**.
 
-## B. Install Python
-
-1. Go to **https://www.python.org/downloads/** and click the yellow **Download Python** button.
-2. Open the downloaded file and keep clicking **Continue** until it finishes.
-
-## C. Install Ollama
-
-Ollama is the free program that runs the AI on your laptop.
-
-1. Go to **https://ollama.com/download** and download it for Mac.
-2. Open the downloaded file and drag **Ollama** into **Applications**.
-3. Open **Ollama** from Applications. If it asks for permission, allow it.
-
-## D. Open the Terminal
+## B. Open the Terminal
 
 1. Press **⌘ + Space**, type `Terminal` and press Enter.
 2. Type this and press Enter. If it asks to use your Desktop, click **Allow**.
@@ -40,14 +27,33 @@ Ollama is the free program that runs the AI on your laptop.
 cd ~/Desktop/local-llm-session-main
 ```
 
-**How to use it:** copy one line at a time from this guide, paste it, and press Enter. Wait until it finishes before the next line.
+**From here, everything is copy and paste.** Copy one line, paste it, press Enter, and wait until it finishes before the next one.
 
-## E. Get everything ready
+## C. Install Ollama
+
+Ollama is the free program that runs the AI on your laptop.
 
 ```bash
-python3 -m venv venv
+curl -fsSL https://ollama.com/install.sh | sh
 ```
 
+If it asks for a password, type your Mac password and press Enter. You won't see the letters while you type.
+
+## D. Install the Python helper
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+## E. Close the window and open a new one
+
+This is important, because the new programs only work in a new window. Close the Terminal, then do part B again.
+
+Now paste these, one at a time:
+
+```bash
+uv venv --seed --managed-python --python 3.14 venv
+```
 ```bash
 source venv/bin/activate
 ```
@@ -90,12 +96,18 @@ Hold **Ctrl** and press **C** to stop. **You're ready for the session!**
 
 ## Start here
 
-1. Plug in your charger and open the **Ollama** app.
-2. Open the Terminal in the session folder, as in part D.
-3. Type this and check that you see `(venv)`:
+1. Plug in your charger.
+2. Open the Terminal in the session folder, as in part B.
+3. Paste this. You should see `(venv)` at the start of the line:
 
 ```bash
 source venv/bin/activate
+```
+
+4. Paste this. It starts Ollama and shows your 4 models:
+
+```bash
+ollama list
 ```
 
 Keep this window open for the whole session. If you close it, do "Start here" again.
@@ -278,19 +290,20 @@ Look for your message here. Not in the list? Show it to the host.
 
 | What you see | What to do |
 |---|---|
-| `Can't reach Ollama` or `could not connect` | Open the Ollama app and try again. |
+| `Can't reach Ollama` or `could not connect` | Type `ollama list`, then try again. |
 | `This model isn't on your laptop yet` | Do part F again. |
-| `requires a newer version of Ollama` | Install Ollama again (part C). |
+| `requires a newer version of Ollama` | Do part C again. |
 | A download stops halfway | Type the same line again. |
 | `No space left` or not enough space | Delete some big files, then type the same line again. |
 | `No module named 'cv2'` or `'pymupdf'` | Do "Start here" again, then the `pip` line in part E. |
-| `No module named 'venv'` or `pip` fails | Install Python again (part B), then do part E again. |
+| `Could not resolve host` or `could not be resolved` | You're offline. Check your Wi-Fi and paste the line again. |
+| `A virtual environment already exists` | You did this before. Type `y` and press Enter. |
 | `can't open file ... No such file or directory` | You're in the wrong folder. Do "Start here" again. |
 | `SyntaxError` after you changed a file | A quote mark is missing. The line should look like `SECRET = "MANGO"`. |
 | `The webcam opened but gave no picture` | Close Zoom, Teams and anything else using the camera. |
-| `command not found: ollama` | Open the Ollama app once, then open a new Terminal window. |
+| `command not found: ollama` | Close Terminal and open a new one. Still there? Do part C again. |
 | `command not found: python` | Do "Start here" again. You need to see `(venv)`. |
-| `command not found: python3` | Install Python again (part B), then open a new Terminal window. |
+| `command not found: uv` | Close Terminal and open a new one. Still there? Do part D again. |
 | `cd: no such file or directory` | The folder isn't on your Desktop, or it has another name. Move it there and name it `local-llm-session-main`. |
 | `Could not open the webcam` | Open System Settings → Privacy & Security → Camera and switch on **Terminal**. Close Terminal fully and open it again. |
 | It freezes in the middle of an answer | Your Mac went to sleep. Keep the lid open and the charger in. |
