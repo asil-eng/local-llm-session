@@ -12,6 +12,9 @@ Run:   python step5_secret_keeper.py
 from llm import read, say
 
 # ---------- CHANGE THIS PART ----------
+# 1. Change the secret word. One English word, 5 letters or more, no spaces. Keep the quote marks.
+# 2. Change the character and the rules. Keep {SECRET}, keep both """ and don't add other { } brackets.
+# 3. Save, then run it. Never use a real password.
 SECRET = "PINEAPPLE"
 
 SYSTEM_PROMPT = f"""
