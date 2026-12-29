@@ -1,0 +1,7 @@
+__pycache__/
+venv/
+.venv/
+.DS_Store
+
+# Written by step 9 when it runs
+my_notes.txt
