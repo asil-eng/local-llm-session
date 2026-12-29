@@ -16,6 +16,7 @@ Try:   what time is it?
 import datetime
 import json
 import pathlib
+import platform
 import random
 import subprocess
 import webbrowser
@@ -47,8 +48,13 @@ def save_note(text):
         file.write(text + "\n")
     return "Saved to my_notes.txt"
 
-def speak(text):
-    subprocess.run(["say", text])
+def speak(text):                                     # the laptop's own voice, on Mac or Windows
+    command = ["say"]
+    if platform.system() == "Windows":
+        command = ["powershell", "-NoProfile", "-Command",
+                   "Add-Type -AssemblyName System.Speech; (New-Object System.Speech.Synthesis."
+                   "SpeechSynthesizer).Speak([Console]::In.ReadToEnd())"]
+    subprocess.run(command, input=text, text=True)
     return "Said it out loud"
 
 def tool(function, description, **parameters):

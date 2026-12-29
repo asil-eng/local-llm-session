@@ -8,10 +8,6 @@ The "personality" is only text placed before the conversation: the SYSTEM PROMPT
 ChatGPT and Claude have one too. On a local model, YOU write it.
 
 Run:   python step5_secret_keeper.py
-
-Too easy? The 2B model leaks almost at once. Give the character a bigger brain:
-    Mac:      LLM_MODEL=qwen3.5:4b python3 step5_secret_keeper.py
-    Windows:  $env:LLM_MODEL="qwen3.5:4b"; python step5_secret_keeper.py
 """
 from llm import read, say
 

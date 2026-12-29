@@ -16,7 +16,7 @@ import os
 import urllib.error
 import urllib.request
 
-SERVER = os.environ.get("LLM_SERVER", "http://localhost:11434")     # see the setup guide, "Weak laptop?"
+SERVER = os.environ.get("LLM_SERVER", "http://localhost:11434")     # see README.md, "Host only"
 MODEL = os.environ.get("LLM_MODEL", "qwen3.5:2b")     # the main model for the session
 TINY = "gemma3:270m"                                  # a very small one, for comparison
 EMBEDDER = "embeddinggemma"                           # turns text into numbers (steps 7 and 8)

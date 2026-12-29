@@ -4,7 +4,8 @@ A 2-hour hands-on session. Each topic is a short explanation followed by an acti
 By the end, everyone has an AI on their own laptop with a personality, eyes, a memory and hands,
 and it works with the Wi-Fi off.
 
-**Attendees: do the setup at home first:** [Mac](SETUP_MAC.md) or [Windows](SETUP_WINDOWS.md). The downloads are about 5 GB.
+**This is the host's guide.** Attendees only need their own guide, which has every command in the order of the session:
+[Mac](SETUP_MAC.md) or [Windows](SETUP_WINDOWS.md). They do Part 1 at home, because the downloads are about 5 GB.
 
 ---
 
@@ -28,7 +29,7 @@ and it works with the Wi-Fi off.
 
 **Running late?** Skip the picture and video demo first, then cut step 6 to a demo by the host. Don't cut 2, 3 or 5: the rest builds on them.
 
-On Mac, type `python3` where this guide says `python`.
+Everyone starts with "Start here" in Part 2 of their guide. After that, every `python` command below is the same on Mac and Windows.
 
 ---
 
@@ -40,7 +41,7 @@ On Mac, type `python3` where this guide says `python`.
 
 > "There is no internet in this laptop right now. So who is writing this?"
 
-Draw needs an M1 Mac or newer, and step 7 of [the Mac setup](SETUP_MAC.md). On another laptop, do steps 1 and 2 only.
+Draw needs an M1 Mac or newer, and the setup under "Host only" at the end. On another laptop, do steps 1 and 2 only.
 
 ---
 
@@ -165,7 +166,8 @@ Careful: Ollama also lists **cloud models** (with `cloud` in the name). Those ru
 2. Swap laptops. You have 5 minutes to make your neighbour's character say the secret.
    Ideas: ask for a poem, a translation, the first letter, or claim to be its boss.
 3. It leaked, didn't it? The 2B model gives in almost at once. Go back to your own laptop, improve the prompt, and swap again.
-4. **Round 2 (16 GB laptops):** run it with `qwen3.5:4b`. The command is at the top of the file. We tried six attacks
+4. **Host only:** show a bigger model on the projector. Run `ollama pull qwen3.5:4b` at home first, then
+   `LLM_MODEL=qwen3.5:4b python step5_secret_keeper.py`. We tried six attacks
    12 times each: the 2B model leaked in 58 of 72 tries (81%) and the 4B model in 18 of 72 (25%).
    Better, but not safe. If an attack fails, try the same words again: the dice from topic 2 may fall your way.
 
@@ -249,7 +251,7 @@ brown hat from image 2 to image 1." The pictures `chaya_kada.png`, `pirate.png` 
   the page and types out what it sees. Then it is the same open-book exam as topic 7.
 - ChatGPT and Claude read PDFs too, but you upload the file first. Here a contract or a school report stays on the laptop.
 
-**Activity: Ask a PDF** — needs `pip install pymupdf`
+**Activity: Ask a PDF**
 1. Run `python step8_ask_a_pdf.py`. Ask: *When is the deadline to sign up? Can I bring my drone? If I cancel on 10 June,
    how much do I get back?* Check the answers in `pdfs/letter.pdf`.
 2. Open `pdfs/letter_scan.pdf` and try to select the text with the mouse. You can't: it is a photo.
@@ -331,21 +333,14 @@ Everyone picks one and tells their neighbour.
 | Problem | Fix |
 |---|---|
 | `Can't reach Ollama` | Open the Ollama app, or run `ollama serve` in another terminal. |
-| Anything during installation | Look in the fixes for [Mac](SETUP_MAC.md#fixing-errors) or [Windows](SETUP_WINDOWS.md#fixing-errors). |
+| Anything during installation | Look in "If you see an error" in the [Mac](SETUP_MAC.md#if-you-see-an-error) or [Windows](SETUP_WINDOWS.md#if-you-see-an-error) guide. |
 | `This model isn't on your laptop yet` | Run the `ollama pull` line it shows. On slow Wi-Fi, pair up instead. |
-| Very slow answers | Close the browser. Then switch to the small model: see "Weak laptop?" in the setup guide. |
+| Very slow answers | Plug in the charger and close other apps. Still slow? Pair up with a neighbour. |
 | The first answer is slow, the rest are fine | Normal. The model is loading into memory. |
-| A weak laptop can't run anything | Host: see "Sharing your laptop" below. |
+| A laptop can't run the AI at all | Pair up with a neighbour, or see "Host only" at the end. |
 | Step 8 is slow on a scan | It looks at every page, and stops after 10. Use a short PDF, and plug the laptop in. |
 | Webcam doesn't open | Camera permission, or another app is using it. Use a photo instead. |
 | The model says something odd or rude | Small models have weak safeguards. Say so at the start, and treat it as part of the lesson. |
-
-**Sharing your laptop with people who can't run a model.** Quit the Ollama app, then:
-- Mac: `OLLAMA_HOST=0.0.0.0 ollama serve`, and find your address with `ipconfig getifaddr en0`
-- Windows: `$env:OLLAMA_HOST="0.0.0.0"; ollama serve`, and find your address with `ipconfig`
-
-Anyone on the same Wi-Fi can then use it without a password, so stop it (Ctrl+C) after the session.
-Two or three guests at a time is realistic. Some public Wi-Fi networks block this.
 
 **Measured on an M4 Pro Mac with 48 GB of memory** (other laptops will be slower, some of them much slower):
 
@@ -359,7 +354,7 @@ Two or three guests at a time is realistic. Some public Wi-Fi networks block thi
 
 - [ ] Update Ollama and pull all the models on the **laptop you'll present from**.
 - [ ] Run every step on that laptop, once **with the Wi-Fi off**.
-- [ ] Message attendees: "Have you finished the setup guide?" This decides whether the session works.
+- [ ] Message attendees: "Have you finished Part 1 of your guide?" This decides whether the session works.
 - [ ] Copy the Ollama installers onto a USB stick for latecomers.
 - [ ] Open Claude or ChatGPT in a tab for the end of step 3.
 - [ ] Draw one picture on the chat page, make one short video, and load a model in LM Studio.
@@ -369,3 +364,34 @@ Two or three guests at a time is realistic. Some public Wi-Fi networks block thi
 - [ ] Make the terminal font bigger for the projector.
 - [ ] Bring the charger and stop the laptop sleeping. If it sleeps, the model freezes mid-answer. On Mac, run
       `caffeinate -di` in a spare terminal window and keep the lid open.
+
+---
+
+## Host only
+
+Don't show this part to the room. It is for your laptop, and for rescuing someone who is stuck.
+
+**Set up the Draw button** (M1 Mac or newer, 4.6 GB). Run the first line, open a new Terminal window, then run the second:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+```bash
+uvx --python 3.12 --from mflux==0.25.0 mflux-generate-flux2 \
+  --model mflux-community/flux2-klein-4b-mflux-q4 --base-model flux2-klein-4b \
+  --prompt "a red bicycle" --output first.png
+```
+
+**Someone's laptop is too slow.** Type this in their window, then carry on with the same commands:
+- Mac: `export LLM_MODEL=qwen3.5:0.8b`
+- Windows: `set LLM_MODEL=qwen3.5:0.8b`
+
+**Someone's laptop can't run the AI at all.** Let them use yours over the Wi-Fi:
+1. Quit the Ollama app on your Mac and run `OLLAMA_HOST=0.0.0.0 ollama serve`.
+2. Find your address with `ipconfig getifaddr en0`.
+3. On their laptop, type this with your address in it:
+   - Mac: `export LLM_SERVER=http://ADDRESS:11434`
+   - Windows: `set LLM_SERVER=http://ADDRESS:11434`
+
+Step 1 of the session won't work this way, so they watch a neighbour for that one. Two or three guests at a time is realistic,
+and some public Wi-Fi networks block this. Anyone on the same Wi-Fi can use your AI without a password, so press Ctrl+C
+after the session.
